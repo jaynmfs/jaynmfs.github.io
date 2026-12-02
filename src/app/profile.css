@@ -1,0 +1,433 @@
+/*
+ * The profile page. The page is one column on the surface colour under a dark band at the top;
+ * every width rule measures the page itself (container queries), not the window.
+ */
+.page {
+  container-type: inline-size;
+  min-height: 100vh;
+  background: var(--canvas);
+}
+.profile {
+  --band: clamp(140px, 24cqw, 360px);
+  --gutter: 16px;
+  min-height: inherit;
+  /* The bottom leaves room for the mascot, so it never covers the footer's links. */
+  padding: var(--band) var(--gutter) 136px;
+  background: linear-gradient(var(--surface), var(--surface)) 0 var(--band) / 100% 100% no-repeat;
+  overflow-wrap: anywhere;
+}
+/* The content column: at most 1,200px; lines of text stay within 720px. */
+.profile > :not(.cover) {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+}
+.layout > *,
+.blocks > * {
+  max-width: 720px;
+}
+.layout > *,
+.blocks > div {
+  min-width: 0;
+}
+
+/* The band: night light and fine diagonal streaks, fading in towards the right. Decorative. */
+.cover {
+  position: relative;
+  height: var(--band);
+  margin: calc(-1 * var(--band)) calc(-1 * var(--gutter)) 0;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse 45% 95% at 86% 0%, rgb(255 255 255 / 16%), transparent 70%),
+    radial-gradient(ellipse 28% 60% at 66% 100%, rgb(255 255 255 / 7%), transparent 70%),
+    var(--canvas);
+}
+.cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(115deg, rgb(255 255 255 / 9%) 0 1px, transparent 1px 18px);
+  -webkit-mask-image: linear-gradient(to right, transparent 30%, #000 90%);
+  mask-image: linear-gradient(to right, transparent 30%, #000 90%);
+}
+
+/* Introduction: the photo overlaps the band, then the name, headline, introduction and place. */
+.layout {
+  position: relative;
+}
+.avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  margin: -56px 0 18px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--on-soft);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow:
+    0 0 0 4px var(--surface),
+    0 0 0 5px var(--line);
+}
+/* The initials sit behind the photo, so a photo that never loads still leaves them. */
+.avatar-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--surface);
+  color: transparent;
+}
+.identity h1 {
+  margin-top: 4px;
+  font-size: clamp(26px, 5cqw, 36px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.6px;
+}
+/* Without a photo above it (the 404 page), the heading keeps clear of the band. */
+.identity > h1:first-child {
+  margin-top: 24px;
+}
+.headline {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 17px;
+}
+.bio {
+  margin-top: 12px;
+  white-space: pre-wrap;
+  line-height: 1.65;
+}
+.location {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: var(--text-secondary);
+}
+.icon {
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+}
+.location .icon {
+  display: inline-block;
+  margin-right: 6px;
+  vertical-align: -0.15em;
+}
+
+/* Contact: the main button, then the other links in one even row. */
+.actions {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0;
+}
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 12px 18px;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--action-text);
+  font-weight: 600;
+}
+.cta:hover {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+}
+.cta-label {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+.cta .icon {
+  margin-right: 8px;
+}
+.cta-arrow {
+  flex: none;
+  font-size: 20px;
+  line-height: 1;
+}
+/* Each column fits an icon and a name such as "LinkedIn" on one line; three fit side by side
+   from a 330px column. */
+.quick-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 104px), 1fr));
+  gap: 8px;
+}
+.quick-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: var(--text-secondary);
+  font-weight: 600;
+  text-align: center;
+  /* A button's words break only when one is wider than the whole button. */
+  overflow-wrap: break-word;
+}
+.quick-link:hover {
+  border-color: var(--accent);
+}
+
+/* Blocks: section headings and cards, one reading column. */
+.blocks {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+/* A link to a section leaves a little room above its heading. */
+.blocks > [id] {
+  scroll-margin-top: 24px;
+}
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  margin-top: 28px;
+}
+.blocks > :first-child > .section-head {
+  margin-top: 0;
+}
+.section-title {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--text-body);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.section-title::after {
+  content: '';
+  flex: 1;
+  min-width: 24px;
+  border-top: 1px solid var(--line);
+}
+.section-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: var(--text-secondary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.section-link:hover {
+  color: var(--text);
+}
+
+/*
+ * A card has no box: the period (above the title on narrow pages, in its own column on wide
+ * ones), the title, the place, the text and a line of tags. A hairline separates cards that follow
+ * each other.
+ */
+.card {
+  position: relative;
+  display: grid;
+  grid-template-areas: 'aside' 'head' 'body' 'hint';
+  align-content: start;
+}
+.card-aside {
+  grid-area: aside;
+  margin-bottom: 2px;
+  color: var(--muted);
+  font-size: var(--text-secondary);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.card-aside time {
+  white-space: nowrap;
+}
+.card-head {
+  grid-area: head;
+}
+.card-body {
+  grid-area: body;
+}
+.card h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.card-org {
+  margin-top: 2px;
+  color: var(--muted);
+}
+.rich-text {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+  line-height: 1.65;
+}
+.rich-text ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 1.25em;
+}
+.rich-text li::marker {
+  color: var(--muted);
+}
+.rich-text strong {
+  font-weight: 700;
+}
+.tags {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: var(--text-secondary);
+}
+.link-hint {
+  grid-area: hint;
+  display: block;
+  text-align: right;
+  font-size: 20px;
+}
+.blocks > :has(> .card) + :has(> .card) {
+  margin-top: 12px;
+}
+.blocks > :has(> .card) + :has(> .card) > .card::before {
+  content: '';
+  position: absolute;
+  top: -14px;
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--line);
+  pointer-events: none;
+}
+.years {
+  font-variant-numeric: tabular-nums;
+}
+
+/* "On this page": shown only in the right-hand column of wide pages. */
+.toc {
+  display: none;
+}
+.toc-title {
+  color: var(--muted);
+  font-size: var(--text-secondary);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.toc ul {
+  margin: 8px 0 4px;
+  padding: 0;
+  list-style: none;
+  border-left: 1px solid var(--line);
+}
+.toc li a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin-left: -1px;
+  padding: 0 16px;
+  border-left: 3px solid transparent;
+  color: var(--muted);
+  font-weight: 600;
+}
+.toc li a:hover {
+  color: var(--text);
+}
+/* The section being read: the text colour and a bar on the line. */
+.toc li a[aria-current] {
+  border-left-color: var(--text);
+  color: var(--text);
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+  margin-top: 40px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--text-secondary);
+}
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 16px;
+}
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.site-footer a:hover {
+  color: var(--text);
+}
+
+@container (min-width: 720px) {
+  .profile {
+    --gutter: 32px;
+  }
+  /* The period gets its own column, level with the title; titles and text share one edge. */
+  .card {
+    grid-template-columns: 148px minmax(0, 1fr);
+    grid-template-areas: 'aside head' 'aside body' '. hint';
+    column-gap: 32px;
+  }
+  .card-aside {
+    margin: 0;
+    padding-top: 3px;
+  }
+}
+/*
+ * From 1,024px the page has two columns: the introduction and the blocks on the left, and on the
+ * right the contact links and "On this page", which stay in view while the page scrolls.
+ */
+@container (min-width: 1024px) {
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 720px) 340px;
+    grid-template-areas: 'identity side' 'blocks side';
+    justify-content: space-between;
+    column-gap: 48px;
+  }
+  .identity {
+    grid-area: identity;
+  }
+  .blocks {
+    grid-area: blocks;
+  }
+  .side {
+    grid-area: side;
+    position: sticky;
+    top: 24px;
+    align-self: start;
+    display: grid;
+    gap: 32px;
+    margin-top: 24px;
+  }
+  .side .actions {
+    margin: 0;
+  }
+  .toc {
+    display: block;
+  }
+}

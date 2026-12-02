@@ -1,0 +1,10 @@
+node_modules
+pnpm-lock.yaml
+.next
+out
+next-env.d.ts
+# The site before React, kept as it was (only its asset paths changed).
+public/archive
+public/assets
+# Images.
+public/images

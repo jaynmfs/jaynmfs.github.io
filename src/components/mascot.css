@@ -1,0 +1,258 @@
+/*
+ * Hoodie, the mascot in the bottom right corner. Greys from the profile photo; its face is a
+ * glowing ">_<" whose mouth blinks like a terminal cursor. The message is the light button colour
+ * with dark text (15.9:1).
+ *
+ * Motion: Hoodie floats and the mouth blinks for about four seconds after the page opens, then
+ * rests, so nothing keeps moving beside the text (WCAG 2.2.2 asks for no more than five seconds).
+ * It moves again while a pointer rests on it and while it has keyboard focus. Opening the message
+ * makes it talk for about two seconds and float until the message closes. Visitors who ask for
+ * less motion get none of it.
+ */
+.mascot {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 20;
+}
+.mascot-button {
+  display: block;
+  width: 96px;
+  height: 107px;
+  padding: 0;
+  border: 0;
+  border-radius: 28px;
+  background: none;
+  color: inherit;
+  touch-action: manipulation;
+}
+.mascot-button svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transition: transform 200ms ease;
+}
+.mascot-button:hover svg,
+.mascot[data-open] .mascot-button svg {
+  transform: rotate(-6deg);
+}
+.mascot-button:focus-visible {
+  outline-offset: 2px;
+}
+
+.mascot-shadow {
+  fill: rgb(0 0 0 / 55%);
+}
+.mascot-body {
+  fill: #8f8f8f;
+}
+.mascot-line {
+  fill: none;
+  stroke: #474747;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.mascot-hood {
+  fill: #cfcfcf;
+}
+.mascot-seam {
+  stroke: #6e6e6e;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.mascot-splash {
+  fill: #3a3a3a;
+}
+.mascot-face {
+  fill: #0a0a0a;
+  stroke: #9e9e9e;
+  stroke-width: 1.4;
+}
+.mascot-strings {
+  stroke: #e6e6e6;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.mascot-prompt {
+  fill: none;
+  stroke: #f2f2f2;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 2px rgb(255 255 255 / 70%));
+}
+/* The open "o" mouth shows only while talking. */
+.mascot-mouth-open {
+  opacity: 0;
+}
+.mascot-float,
+.mascot-shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mascot-bubble {
+  position: absolute;
+  right: 6px;
+  bottom: calc(100% + 12px);
+  width: min(280px, calc(100vw - 32px));
+  padding: 14px 16px 4px;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--action-text);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 50%);
+  transform-origin: bottom right;
+}
+.mascot-bubble[hidden] {
+  display: none;
+}
+/* The tail, pointing down at Hoodie's middle. */
+.mascot-bubble::after {
+  content: '';
+  position: absolute;
+  right: 34px;
+  bottom: -6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 0 0 3px 0;
+  background: inherit;
+  transform: rotate(45deg);
+}
+.mascot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin-top: 2px;
+}
+.mascot-actions a,
+.mascot-actions button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: var(--text-body);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.mascot-actions a:hover,
+.mascot-actions button:hover {
+  text-decoration-thickness: 2px;
+}
+/* The page's light focus ring would vanish on the light message. */
+.mascot-bubble :focus-visible {
+  outline-color: var(--action-text);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* After the page opens: one float and four blinks, about four seconds. */
+  .mascot-float {
+    animation: mascot-float 4s ease-in-out;
+  }
+  .mascot-shadow {
+    animation: mascot-shadow 4s ease-in-out;
+  }
+  .mascot-mouth {
+    animation: mascot-cursor 1s steps(1, end) 4;
+  }
+  /* While someone is with it. New names, so the animations start again. */
+  .mascot-button:is(:hover, :focus-visible) .mascot-float,
+  .mascot[data-open] .mascot-float {
+    animation: mascot-float-again 2.4s ease-in-out infinite;
+  }
+  .mascot-button:is(:hover, :focus-visible) .mascot-shadow,
+  .mascot[data-open] .mascot-shadow {
+    animation: mascot-shadow-again 2.4s ease-in-out infinite;
+  }
+  .mascot-button:is(:hover, :focus-visible) .mascot-mouth {
+    animation: mascot-cursor-again 1s steps(1, end) infinite;
+  }
+  .mascot-bubble:not([hidden]) {
+    animation: mascot-pop 180ms ease-out;
+  }
+  /* Talking: the mouth opens and closes six times, about two seconds, then stays shut. These come
+     after the hover rules, so talking wins while the pointer is still on Hoodie. */
+  .mascot[data-open] .mascot-mouth-open {
+    animation: mascot-mouth-open 0.36s steps(1, end) 6;
+  }
+  .mascot[data-open] .mascot-mouth {
+    animation: mascot-mouth-closed 0.36s steps(1, end) 6;
+  }
+}
+@keyframes mascot-mouth-open {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes mascot-mouth-closed {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes mascot-float {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+@keyframes mascot-float-again {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+@keyframes mascot-shadow {
+  50% {
+    transform: scaleX(0.78);
+    opacity: 0.6;
+  }
+}
+@keyframes mascot-shadow-again {
+  50% {
+    transform: scaleX(0.78);
+    opacity: 0.6;
+  }
+}
+@keyframes mascot-cursor {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes mascot-cursor-again {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes mascot-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+}
+
+/* Smaller on phones, where it sits over the text. */
+@media (max-width: 480px) {
+  .mascot-button {
+    width: 56px;
+    height: 62px;
+  }
+  .mascot-bubble::after {
+    right: 14px;
+  }
+}
+@media print {
+  .mascot {
+    display: none;
+  }
+}
